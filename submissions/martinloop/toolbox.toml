@@ -1,0 +1,36 @@
+[tool]
+name = "martinloop"
+version = "0.2.0"
+description = "Governed MCP runtime for AI coding agents with budgets, verifier-aware stops, halt reasons, and inspectable run receipts."
+author = "Vakeesan Mahalingam"
+homepage = "https://github.com/Keesan12/martin-loop"
+license = "MIT"
+
+[binary]
+entry = "mcp"
+platforms = ["macos-aarch64", "macos-x86_64", "linux-x86_64", "windows-x86_64"]
+
+[runtime]
+transport = "stdio"
+
+[permissions]
+filesystem = ["read:~/", "write:~/"]
+network = true
+max_memory_mb = 256
+max_cpu_percent = 80
+
+[distribution]
+binary_url = "https://registry.npmjs.org/@martinloop/mcp/-/mcp-0.2.0.tgz"
+sha512 = "8ca73b7c2211404d867f791494e1a5fe78bf88110973934a8116b29f7f47da074acabf2bc9c57d7eb9c09b0f1d3dc82d57cce642b0e1d366f875b85f9b641da5"
+
+[[mcp.tools]]
+name = "martin_run"
+description = "Execute a Martin loop on a coding task with budget limits, verifier-aware completion, and loop outcome reporting."
+
+[[mcp.tools]]
+name = "martin_inspect"
+description = "Summarize a saved Martin loop record file for attempts, halt reasons, and budget outcome."
+
+[[mcp.tools]]
+name = "martin_status"
+description = "Return current cost, status, and pressure state from a Martin loop record."
