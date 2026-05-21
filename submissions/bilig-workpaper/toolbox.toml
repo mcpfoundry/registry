@@ -1,6 +1,6 @@
 [tool]
 name = "bilig-workpaper"
-version = "0.24.2"
+version = "0.40.42"
 description = "Formula WorkPaper MCP server for reading ranges, writing cells, recalculating formulas, and persisting workbook JSON for agent tools."
 author = "proompteng"
 homepage = "https://github.com/proompteng/bilig"
@@ -19,9 +19,9 @@ max_memory_mb = 256
 max_cpu_percent = 50
 
 [distribution]
-package = "@bilig/headless"
+package = "@bilig/workpaper"
 package_manager = "npm"
-install = "npx -y @bilig/headless@0.24.2 bilig-workpaper-mcp --workpaper ./workpaper.json"
+install = "npx -y @bilig/workpaper@0.40.42 bilig-workpaper-mcp --workpaper ./workpaper.json"
 repository = "https://github.com/proompteng/bilig"
 
 [[mcp.tools]]
