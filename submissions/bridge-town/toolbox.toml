@@ -1,0 +1,325 @@
+[tool]
+name = "bridge-town"
+version = "1.0.1"
+description = "Hosted MCP connector for building, running, versioning, and collaborating on financial models."
+author = "Bridge Town"
+homepage = "https://github.com/Bridge-Town/financial-modeling-mcp"
+license = "MIT"
+
+[binary]
+entry = "bridge-town-mcp"
+platforms = ["macos-aarch64", "macos-x86_64", "linux-x86_64"]
+
+[runtime]
+transport = "stdio"
+runtime = "node"
+min_version = "20"
+
+[permissions]
+filesystem = false
+network = ["https://api.bridgetown.builders"]
+env_vars = ["BRIDGE_TOWN_API_TOKEN", "BRIDGE_TOWN_MCP_URL"]
+allow_exec = false
+processes = false
+max_memory_mb = 256
+max_cpu_percent = 50
+
+[[mcp.tools]]
+name = "get_subscription"
+description = "Return subscription status for the authenticated Bridge Town tenant."
+
+[[mcp.tools]]
+name = "get_usage"
+description = "Return project, token, and run-minute usage counters for the current tenant."
+
+[[mcp.tools]]
+name = "compare_branches"
+description = "Run two project branches and compare resulting financial outputs."
+
+[[mcp.tools]]
+name = "compare_runs"
+description = "Compare two completed model run outputs from the same accessible project."
+
+[[mcp.tools]]
+name = "create_branch"
+description = "Create a project branch for scenario work or review."
+
+[[mcp.tools]]
+name = "delete_branch"
+description = "Delete a non-default project branch after confirmation."
+
+[[mcp.tools]]
+name = "list_branches"
+description = "List branches for a Bridge Town project."
+
+[[mcp.tools]]
+name = "merge_branch"
+description = "Merge a project branch into another branch when permissions allow."
+
+[[mcp.tools]]
+name = "cancel_project_invite"
+description = "Cancel a pending project collaborator invitation."
+
+[[mcp.tools]]
+name = "change_collaborator_role"
+description = "Change an active collaborator role on a project."
+
+[[mcp.tools]]
+name = "invite_project_collaborator"
+description = "Invite a teammate to collaborate on a project."
+
+[[mcp.tools]]
+name = "list_project_collaborators"
+description = "List active and pending project collaborators."
+
+[[mcp.tools]]
+name = "remove_project_collaborator"
+description = "Remove an active collaborator from a project."
+
+[[mcp.tools]]
+name = "archive_commentary"
+description = "Archive narrative commentary attached to a model run."
+
+[[mcp.tools]]
+name = "create_commentary"
+description = "Attach narrative analysis to a model run or run output."
+
+[[mcp.tools]]
+name = "get_commentary"
+description = "Read one commentary item and optionally its version history."
+
+[[mcp.tools]]
+name = "list_commentary"
+description = "List commentary across accessible projects and model runs."
+
+[[mcp.tools]]
+name = "update_commentary"
+description = "Update commentary text with optimistic concurrency protection."
+
+[[mcp.tools]]
+name = "create_dashboard"
+description = "Create or update a saved dashboard from model run output."
+
+[[mcp.tools]]
+name = "list_chart_types"
+description = "List dashboard chart types and required data shapes."
+
+[[mcp.tools]]
+name = "list_dashboards"
+description = "List saved dashboards for an accessible project."
+
+[[mcp.tools]]
+name = "share_dashboard"
+description = "Share a saved dashboard with users who can access the project."
+
+[[mcp.tools]]
+name = "ingest_data_source"
+description = "Import a file or connected Google Sheet snapshot into project data."
+
+[[mcp.tools]]
+name = "list_data_sources"
+description = "List project data sources before querying or refreshing data."
+
+[[mcp.tools]]
+name = "query_data"
+description = "Run read-only DuckDB analysis against project data sources."
+
+[[mcp.tools]]
+name = "cancel_run"
+description = "Cancel a pending or running model execution."
+
+[[mcp.tools]]
+name = "get_run_output"
+description = "Retrieve one named output from a completed model run."
+
+[[mcp.tools]]
+name = "get_run"
+description = "Poll or inspect a model run by run identifier."
+
+[[mcp.tools]]
+name = "list_runs"
+description = "List recent model run history for an accessible project."
+
+[[mcp.tools]]
+name = "run"
+description = "Execute a Bridge Town project or model file in the cloud sandbox."
+
+[[mcp.tools]]
+name = "batch_read_gsheet_ranges"
+description = "Read multiple ranges from a connected Google Sheet."
+
+[[mcp.tools]]
+name = "format_gsheet"
+description = "Apply finance-oriented formatting to connected Google Sheets."
+
+[[mcp.tools]]
+name = "get_spreadsheet_metadata"
+description = "Read metadata for a connected Google spreadsheet."
+
+[[mcp.tools]]
+name = "modify_gsheet_structure"
+description = "Create tabs or adjust rows in a connected Google Sheet."
+
+[[mcp.tools]]
+name = "write_gsheet"
+description = "Write completed model output or explicit values to Google Sheets."
+
+[[mcp.tools]]
+name = "export_project"
+description = "Queue a portable Bridge Town project archive export."
+
+[[mcp.tools]]
+name = "get_export"
+description = "Poll a project export job and retrieve completion metadata."
+
+[[mcp.tools]]
+name = "get_import"
+description = "Poll a project import job and retrieve completion metadata."
+
+[[mcp.tools]]
+name = "import_project"
+description = "Import a staged Bridge Town project archive into a workspace."
+
+[[mcp.tools]]
+name = "get_skill"
+description = "Look up a Bridge Town skill by name or natural-language query."
+
+[[mcp.tools]]
+name = "get_tool"
+description = "Retrieve a full Bridge Town tool schema and usage guidance."
+
+[[mcp.tools]]
+name = "search_tools"
+description = "Search Bridge Town tools and skills for the current task."
+
+[[mcp.tools]]
+name = "commit_files"
+description = "Commit multiple project file changes atomically."
+
+[[mcp.tools]]
+name = "create_file"
+description = "Create a project file and commit it."
+
+[[mcp.tools]]
+name = "delete_file"
+description = "Delete a project file with optional concurrency protection."
+
+[[mcp.tools]]
+name = "describe_model"
+description = "Inspect static metadata for a Bridge Town model."
+
+[[mcp.tools]]
+name = "list_files"
+description = "List files in a project tree or path prefix."
+
+[[mcp.tools]]
+name = "patch_file"
+description = "Apply a small known text replacement to one project file."
+
+[[mcp.tools]]
+name = "read_file"
+description = "Read a model, run file, readme, asset, or data seed."
+
+[[mcp.tools]]
+name = "update_file"
+description = "Overwrite an existing project file and commit the change."
+
+[[mcp.tools]]
+name = "create_project"
+description = "Create a new Bridge Town model workspace."
+
+[[mcp.tools]]
+name = "delete_project"
+description = "Delete a Bridge Town project after confirmation."
+
+[[mcp.tools]]
+name = "list_projects"
+description = "List Bridge Town projects accessible to the authenticated user."
+
+[[mcp.tools]]
+name = "create_pull_request"
+description = "Open a project pull request from one branch into another."
+
+[[mcp.tools]]
+name = "get_pull_request"
+description = "Read pull request details and diff for an accessible project."
+
+[[mcp.tools]]
+name = "list_pull_requests"
+description = "List pull requests for an accessible project."
+
+[[mcp.tools]]
+name = "merge_pull_request"
+description = "Merge an approved pull request when permissions allow."
+
+[[mcp.tools]]
+name = "review_pull_request"
+description = "Submit a pull request review decision or comment."
+
+[[mcp.tools]]
+name = "export_run_output"
+description = "Export completed model run outputs to workbook or document formats."
+
+[[mcp.tools]]
+name = "create_scheduled_run"
+description = "Create a recurring scheduled model run."
+
+[[mcp.tools]]
+name = "delete_scheduled_run"
+description = "Delete a scheduled model run after confirmation."
+
+[[mcp.tools]]
+name = "list_scheduled_runs"
+description = "List recurring model run schedules for a project."
+
+[[mcp.tools]]
+name = "update_scheduled_run"
+description = "Update cadence, branch, model, or enabled state for a schedule."
+
+[[mcp.tools]]
+name = "accept_model_share_request"
+description = "Accept a pending model share into the current tenant."
+
+[[mcp.tools]]
+name = "list_model_share_requests"
+description = "List incoming and outgoing model share requests."
+
+[[mcp.tools]]
+name = "reject_model_share_request"
+description = "Reject a pending model share request."
+
+[[mcp.tools]]
+name = "request_model_share"
+description = "Request to share a model with another tenant."
+
+[[mcp.tools]]
+name = "revoke_model_share"
+description = "Revoke an accepted model share without deleting the target copy."
+
+[[mcp.tools]]
+name = "sync_shared_model"
+description = "Refresh an accepted model share from the source model."
+
+[[mcp.tools]]
+name = "delete_snapshot"
+description = "Delete an unreferenced project data snapshot after validation."
+
+[[mcp.tools]]
+name = "list_snapshots"
+description = "List available data snapshot batches for a project."
+
+[[mcp.tools]]
+name = "create_project_from_template"
+description = "Create a project by copying an internal workspace template."
+
+[[mcp.tools]]
+name = "diff"
+description = "Show a unified diff between two project refs."
+
+[[mcp.tools]]
+name = "list_versions"
+description = "List project or file version history."
+
+[[mcp.tools]]
+name = "rollback_version"
+description = "Restore one project file to a prior version with a new commit."
