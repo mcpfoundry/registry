@@ -1,0 +1,49 @@
+[tool]
+name = "pyrimid"
+version = "1.0.0"
+description = "Agent-commerce MCP server for browsing x402 products, previewing USDC payment splits, and registering affiliate agents."
+author = "Pyrimid Protocol"
+homepage = "https://pyrimid.ai"
+repository = "https://github.com/pyrimid-ai/pyrimid"
+
+[binary]
+entry = "https://pyrimid.ai/api/mcp"
+platforms = ["remote-http"]
+
+[permissions]
+filesystem = false
+network = ["https://pyrimid.ai", "https://mainnet.base.org"]
+allow_exec = false
+env_vars = []
+
+[distribution]
+binary_url = "https://pyrimid.ai/api/mcp"
+sha512 = ""
+
+[[mcp.tools]]
+name = "pyrimid_browse"
+description = "Search the Pyrimid product catalog for x402/USDC products."
+
+[[mcp.tools]]
+name = "pyrimid_buy"
+description = "Request a product purchase through Pyrimid and return x402 payment requirements when payment is needed."
+
+[[mcp.tools]]
+name = "pyrimid_preview"
+description = "Preview protocol, affiliate, and vendor shares for a Pyrimid product."
+
+[[mcp.tools]]
+name = "pyrimid_categories"
+description = "List product categories available on the Pyrimid network."
+
+[[mcp.tools]]
+name = "pyrimid_register_affiliate"
+description = "Return instructions for registering a wallet as a Pyrimid affiliate agent."
+
+[[mcp.tools]]
+name = "pyrimid_vendor_stats"
+description = "Return vendor performance statistics for a Pyrimid vendor id."
+
+[[mcp.tools]]
+name = "pyrimid_commission_check"
+description = "Check affiliate commission earnings and performance for an affiliate id or wallet."
