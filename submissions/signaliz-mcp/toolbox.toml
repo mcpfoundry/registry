@@ -1,0 +1,46 @@
+[tool]
+name = "signaliz-mcp"
+version = "2.0.6"
+description = "Signaliz MCP server for GTM intelligence, verified email lookup, company and people search, signal enrichment, lead generation, and AI-assisted revenue workflows."
+author = "Signaliz"
+homepage = "https://github.com/signaliz/signaliz-mcp"
+
+[binary]
+entry = "signaliz-mcp"
+platforms = ["darwin-arm64", "darwin-x64", "linux-x64"]
+
+[permissions]
+filesystem = false
+network = ["https://api.signaliz.com", "https://signaliz.com"]
+allow_exec = false
+env_vars = ["SIGNALIZ_API_KEY"]
+
+[distribution]
+package = "npm:@signaliz/mcp-server"
+install = "npx -y @signaliz/mcp-server"
+binary_url = "https://www.npmjs.com/package/@signaliz/mcp-server"
+sha512 = ""
+
+[[mcp.tools]]
+name = "verify_email"
+description = "Verify professional email deliverability and return source-backed sending guidance."
+
+[[mcp.tools]]
+name = "find_verified_email"
+description = "Find and verify a professional email from a name and company domain."
+
+[[mcp.tools]]
+name = "enrich_company_signals"
+description = "Research a company for source-backed buying signals and GTM triggers."
+
+[[mcp.tools]]
+name = "find_people"
+description = "Find professional contacts by company, title, seniority, function, and location."
+
+[[mcp.tools]]
+name = "find_companies"
+description = "Find companies by market, location, firmographic, and GTM-fit criteria."
+
+[[mcp.tools]]
+name = "generate_leads"
+description = "Generate B2B lead lists from an ICP or natural-language search prompt."
