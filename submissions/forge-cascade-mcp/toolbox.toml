@@ -1,0 +1,40 @@
+[tool]
+name = "forge-cascade-mcp"
+version = "0.1.7"
+description = "Public Forge Cascade MCP server for enterprise AI memory buyer routing, paid route recommendations, pricing discovery, and MCP review metadata."
+author = "SunFlash12"
+homepage = "https://github.com/SunFlash12/forge-cascade-mcp"
+license = "MIT"
+
+[binary]
+entry = "forge-cascade-mcp"
+platforms = ["macos-aarch64", "macos-x86_64", "linux-x86_64", "windows-x86_64"]
+
+[runtime]
+transport = "stdio"
+runtime = "python"
+min_version = "3.11"
+
+[permissions]
+filesystem = false
+network = [
+  "https://sunflash12.github.io",
+  "https://forgecascade.org",
+  "https://registry.modelcontextprotocol.io"
+]
+env_vars = []
+allow_exec = false
+max_memory_mb = 256
+max_cpu_percent = 60
+
+[[mcp.tools]]
+name = "forge_buyer_routes"
+description = "Return public Forge Cascade buyer, documentation, pricing, enterprise intake, OpenAPI, MCP, and A2A discovery routes for AI memory and private RAG buyers."
+
+[[mcp.tools]]
+name = "forge_checkout_links"
+description = "Return ranked Forge Cascade purchase routes, starting with enterprise annual, priority retainer, deployment deposit, and rush paid pilot paths."
+
+[[mcp.tools]]
+name = "forge_paid_route_for_context"
+description = "Recommend the highest-value Forge checkout route from buyer context, budget, urgency, and procurement authority signals."
